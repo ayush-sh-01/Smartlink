@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartLink Studio — One Stop Solution for Digital Business Needs & Goals</title>
-  <meta name="description" content="Digital menus, custom software, NFC tap cards and online platforms handled by one team — built so the work scales up as your business does.">
+  <title>SmartLink Team — One Stop Solution for Digital Business Needs & Goals</title>
+  <link rel="icon" type="image/png" href="/images/smartlink-logo.png">
+  <meta name="description" content="Digital menus, custom software, WhatsApp automation, online platforms and optional NFC tap cards handled by one team — built so the work scales up as your business does.">
   
   <!-- Modern Clean Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,34 +257,29 @@
     }
 
     .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-heading);
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-    }
-
-    .brand-logo .logo-slash {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      color: var(--accent-yellow);
+      flex-shrink: 0;
+      text-decoration: none;
     }
 
-    .brand-logo .logo-slash span {
-      display: inline-block;
-      width: 4px;
-      height: 18px;
-      background: currentColor;
-      transform: skewX(-18deg);
-      border-radius: 2px;
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      /* Dark background (default) => crisp white logo */
+      filter: brightness(0) invert(1);
+      transition: filter 0.25s ease, transform 0.25s ease;
     }
 
-    .brand-logo .logo-dot {
-      color: var(--accent-yellow);
+    [data-theme="light"] .brand-logo-img {
+      /* Light background => crisp black logo */
+      filter: none;
+    }
+
+    .brand-logo:hover .brand-logo-img {
+      transform: scale(1.03);
     }
 
     .header-nav {
@@ -443,19 +439,221 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
       align-items: center;
     }
 
     @media (max-width: 960px) {
       .hero-grid {
         grid-template-columns: 1fr;
+        gap: 40px;
       }
     }
 
     .hero-content {
-      max-width: 580px;
+      max-width: 600px;
+    }
+
+    /* ===================================================================
+       HERO ORBITAL NODE HUB (Minimalist Monochrome 280x280)
+       =================================================================== */
+    .orbital-hub-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .orbital-hub {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .orbital-ring-outer { width: 280px; height: 280px; }
+    .orbital-ring-mid   { width: 210px; height: 210px; }
+    .orbital-ring-inner { width: 140px; height: 140px; }
+
+    /* Subtle radial connector spokes */
+    .orbital-spoke {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 105px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 100%);
+      transform-origin: 0 50%;
+      pointer-events: none;
+    }
+
+    .orbital-core {
+      position: relative;
+      z-index: 4;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #0A0A0A;
+      border: 1px solid #333333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.2), 0 0 60px rgba(255, 255, 255, 0.07);
+    }
+
+    .orbital-core-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .orbital-core-mark span {
+      display: block;
+      width: 4px;
+      height: 19px;
+      background: #ffffff;
+      border-radius: 2px;
+      transform: skewX(-18deg);
+    }
+
+    /* Rotating ring layer for orbiting nodes */
+    .orbital-track {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      animation: orbitSpin 45s linear infinite;
+    }
+
+    .orbital-hub:hover .orbital-track,
+    .orbital-hub:hover .orbital-node-inner {
+      animation-play-state: paused;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitCounterSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+
+    .orbital-node {
+      position: absolute;
+      width: 0;
+      height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 4 evenly spaced nodes sitting cleanly on the 210px/280px rings */
+    .orbital-node-1 { top: 14%; left: 19%; }
+    .orbital-node-2 { top: 14%; right: 19%; }
+    .orbital-node-3 { bottom: 14%; left: 19%; }
+    .orbital-node-4 { bottom: 14%; right: 19%; }
+
+    .orbital-node-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: orbitCounterSpin 45s linear infinite;
+      cursor: default;
+    }
+
+    .orbital-node-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0A0A0A;
+      border: 1px solid #2A2A2A;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .orbital-node-inner:hover .orbital-node-badge {
+      border-color: rgba(255, 255, 255, 0.55);
+      transform: scale(1.08);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.16);
+    }
+
+    .orbital-node-label {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.15;
+      color: #888888;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    /* Light-mode monochrome support for Orbital Hub */
+    [data-theme="light"] .orbital-ring {
+      border-color: rgba(0, 0, 0, 0.12);
+    }
+    [data-theme="light"] .orbital-spoke {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.04) 100%);
+    }
+    [data-theme="light"] .orbital-core {
+      background: #f5f5f5;
+      border-color: #d4d4d4;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.1);
+    }
+    [data-theme="light"] .orbital-core-mark span {
+      background: #0A0A0A;
+    }
+    [data-theme="light"] .orbital-node-badge {
+      background: #ffffff;
+      border-color: #d4d4d4;
+      color: #0A0A0A;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="light"] .orbital-node-label {
+      color: #555555;
+    }
+
+    @media (max-width: 768px) {
+      .orbital-hub-wrapper {
+        padding: 16px 0 6px;
+      }
+      .orbital-hub {
+        width: 220px;
+        height: 220px;
+      }
+      .orbital-ring-outer { width: 220px; height: 220px; }
+      .orbital-ring-mid   { width: 165px; height: 165px; }
+      .orbital-ring-inner { width: 110px; height: 110px; }
+      .orbital-spoke { width: 82px; }
+      .orbital-core {
+        width: 48px;
+        height: 48px;
+      }
+      .orbital-node-badge {
+        width: 32px;
+        height: 32px;
+      }
+      .orbital-node-label {
+        font-size: 10px;
+      }
     }
 
     .hero-headline {
@@ -616,18 +814,45 @@
     .marquee-container {
       width: 100%;
       overflow: hidden;
-      padding: 30px 0;
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-marquee);
-      white-space: nowrap;
+      padding: 36px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: #000000;
       position: relative;
     }
 
+    /* Smooth left & right gradient edge masks */
+    .marquee-container::before,
+    .marquee-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 110px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .marquee-container::before {
+      left: 0;
+      background: linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .marquee-container::after {
+      right: 0;
+      background: linear-gradient(270deg, #000000 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
     .marquee-track {
-      display: inline-flex;
-      gap: 40px;
-      animation: marqueeScroll 28s linear infinite;
+      display: flex;
+      width: max-content;
+      gap: 18px;
+      padding-right: 18px;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
     }
 
     @keyframes marqueeScroll {
@@ -636,19 +861,90 @@
     }
 
     .marquee-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--font-heading);
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-main);
+      flex: 0 0 268px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      background: #0A0A0A;
+      border: 1px solid #222222;
+      border-radius: 16px;
+      padding: 22px 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .marquee-item:hover {
+      transform: translateY(-2px);
+      border-color: #444444;
+      box-shadow: 0 8px 28px rgba(255, 255, 255, 0.05);
     }
 
     .marquee-icon {
-      font-size: 1.1rem;
-      color: var(--accent-yellow);
+      width: 24px;
+      height: 24px;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .marquee-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .marquee-card-sub {
+      font-size: 0.84rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #888888;
+      white-space: normal;
+    }
+
+    [data-theme="light"] .marquee-container {
+      background: #f5f5f5;
+      border-top-color: rgba(0, 0, 0, 0.08);
+      border-bottom-color: rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="light"] .marquee-container::before {
+      background: linear-gradient(90deg, #f5f5f5 0%, rgba(245, 245, 245, 0) 100%);
+    }
+    [data-theme="light"] .marquee-container::after {
+      background: linear-gradient(270deg, #f5f5f5 0%, rgba(245, 245, 245, 0) 100%);
+    }
+    [data-theme="light"] .marquee-item {
+      background: #ffffff;
+      border-color: #e5e5e5;
+    }
+    [data-theme="light"] .marquee-item:hover {
+      border-color: #a3a3a3;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    [data-theme="light"] .marquee-icon,
+    [data-theme="light"] .marquee-card-title {
+      color: #0A0A0A;
+    }
+    [data-theme="light"] .marquee-card-sub {
+      color: #666666;
+    }
+
+    @media (max-width: 768px) {
+      .marquee-container {
+        padding: 26px 0;
+      }
+      .marquee-container::before,
+      .marquee-container::after {
+        width: 44px;
+      }
+      .marquee-item {
+        flex: 0 0 228px;
+        padding: 18px 20px;
+      }
     }
 
     /* ===================================================================
@@ -1794,8 +2090,8 @@
       .header-inner {
         height: 64px;
       }
-      .brand-logo {
-        font-size: 1.35rem;
+      .brand-logo-img {
+        height: 30px;
       }
 
       /* Floating Social Bar: dock subtly on mobile */
@@ -2059,12 +2355,8 @@
     <div class="container">
       <div class="header-inner">
         <!-- Logo -->
-        <a href="#hero" class="brand-logo">
-          <div class="logo-slash">
-            <span></span>
-            <span></span>
-          </div>
-          SmartLink<span class="logo-dot">.</span>
+        <a href="#hero" class="brand-logo" aria-label="SmartLink Home">
+          <img src="/images/smartlink-logo.png" alt="SmartLink" class="brand-logo-img">
         </a>
 
         <!-- Navigation Links -->
@@ -2149,12 +2441,87 @@
             </div>
           </div>
 
-          <!-- Right: Luxury Hardware Showcase -->
-          <div class="hero-architectural-frame" id="heroDeviceShowcase">
-            <div class="device-ambient-glow"></div>
+          <!-- Right: Compact Circular Orbital Node Hub -->
+          <div class="orbital-hub-wrapper" aria-label="SmartLink Core Services Orbit">
+            <div class="orbital-hub">
+              <!-- Concentric Rings -->
+              <div class="orbital-ring orbital-ring-outer"></div>
+              <div class="orbital-ring orbital-ring-mid"></div>
+              <div class="orbital-ring orbital-ring-inner"></div>
 
-            <div class="device-card-3d" id="heroDeviceCard">
-              <img src="/images/smartlink-luxury-hardware.jpg" alt="SmartLink Luxury Hardware Showcase" class="device-card-image" id="deviceImg">
+              <!-- Rotating Outer Nodes & Spokes -->
+              <div class="orbital-track">
+                <div class="orbital-spoke" style="transform: rotate(-135deg);"></div>
+                <div class="orbital-spoke" style="transform: rotate(-45deg);"></div>
+                <div class="orbital-spoke" style="transform: rotate(135deg);"></div>
+                <div class="orbital-spoke" style="transform: rotate(45deg);"></div>
+
+                <!-- Node 1: Websites -->
+                <div class="orbital-node orbital-node-1">
+                  <div class="orbital-node-inner">
+                    <div class="orbital-node-badge">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M3 12h18"></path>
+                        <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+                        <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
+                      </svg>
+                    </div>
+                    <span class="orbital-node-label">Websites</span>
+                  </div>
+                </div>
+
+                <!-- Node 2: QR Digital Menus -->
+                <div class="orbital-node orbital-node-2">
+                  <div class="orbital-node-inner">
+                    <div class="orbital-node-badge">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        <path d="M14 14h3v3h-3z"></path>
+                        <path d="M20 14v3"></path>
+                        <path d="M14 20h7"></path>
+                      </svg>
+                    </div>
+                    <span class="orbital-node-label">QR Digital Menus</span>
+                  </div>
+                </div>
+
+                <!-- Node 3: WhatsApp Automation -->
+                <div class="orbital-node orbital-node-3">
+                  <div class="orbital-node-inner">
+                    <div class="orbital-node-badge">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 21l1.65-3.8A9 9 0 1 1 21 12a9 9 0 0 1-13.2 7.95L3 21z"></path>
+                        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+                      </svg>
+                    </div>
+                    <span class="orbital-node-label">WhatsApp Automation</span>
+                  </div>
+                </div>
+
+                <!-- Node 4: Business Automation -->
+                <div class="orbital-node orbital-node-4">
+                  <div class="orbital-node-inner">
+                    <div class="orbital-node-badge">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                      </svg>
+                    </div>
+                    <span class="orbital-node-label">Business Automation</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Central Glowing Core -->
+              <div class="orbital-core" title="SmartLink">
+                <div class="orbital-core-mark">
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -2162,23 +2529,159 @@
     </section>
 
     <!-- ===================================================================
-         INFINITE MARQUEE TICKER (Page 3)
+         INFINITE MARQUEE TICKER (Minimalist Dark Service Cards)
          =================================================================== -->
-    <section class="marquee-container" aria-hidden="true">
+    <section class="marquee-container" aria-label="SmartLink Services">
       <div class="marquee-track">
-        <span class="marquee-item"><span class="marquee-icon">✦</span> QR DIGITAL MENUS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> CUSTOM WEB & APPS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> NFC TAP CARDS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> MULTI-VENDOR PLATFORMS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> 1-TAP GOOGLE REVIEWS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> INSTANT WHATSAPP ORDERS</span>
-        <!-- Duplicated for seamless loop -->
-        <span class="marquee-item"><span class="marquee-icon">✦</span> QR DIGITAL MENUS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> CUSTOM WEB & APPS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> NFC TAP CARDS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> MULTI-VENDOR PLATFORMS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> 1-TAP GOOGLE REVIEWS</span>
-        <span class="marquee-item"><span class="marquee-icon">✦</span> INSTANT WHATSAPP ORDERS</span>
+        <!-- Card 1: Websites -->
+        <div class="marquee-item">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18"></path>
+              <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+              <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">Websites</div>
+            <div class="marquee-card-sub">High-speed modern sites</div>
+          </div>
+        </div>
+
+        <!-- Card 2: QR Digital Menus -->
+        <div class="marquee-item">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M20 14v3"></path>
+              <path d="M14 20h7"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">QR Digital Menus</div>
+            <div class="marquee-card-sub">Instant contactless ordering</div>
+          </div>
+        </div>
+
+        <!-- Card 3: WhatsApp Automation -->
+        <div class="marquee-item">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21l1.65-3.8A9 9 0 1 1 21 12a9 9 0 0 1-13.2 7.95L3 21z"></path>
+              <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">WhatsApp Automation</div>
+            <div class="marquee-card-sub">Instant WhatsApp orders &amp; replies</div>
+          </div>
+        </div>
+
+        <!-- Card 4: Business Automation -->
+        <div class="marquee-item">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">Business Automation</div>
+            <div class="marquee-card-sub">Streamlined daily workflows</div>
+          </div>
+        </div>
+
+        <!-- Card 5: Custom Software Systems -->
+        <div class="marquee-item">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M7 10l3 2.5L7 15"></path>
+              <path d="M12.5 15H17"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">Custom Software Systems</div>
+            <div class="marquee-card-sub">Built for your exact business needs</div>
+          </div>
+        </div>
+
+        <!-- Duplicated set for seamless infinite loop -->
+        <div class="marquee-item" aria-hidden="true">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18"></path>
+              <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+              <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">Websites</div>
+            <div class="marquee-card-sub">High-speed modern sites</div>
+          </div>
+        </div>
+
+        <div class="marquee-item" aria-hidden="true">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M20 14v3"></path>
+              <path d="M14 20h7"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">QR Digital Menus</div>
+            <div class="marquee-card-sub">Instant contactless ordering</div>
+          </div>
+        </div>
+
+        <div class="marquee-item" aria-hidden="true">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21l1.65-3.8A9 9 0 1 1 21 12a9 9 0 0 1-13.2 7.95L3 21z"></path>
+              <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">WhatsApp Automation</div>
+            <div class="marquee-card-sub">Instant WhatsApp orders &amp; replies</div>
+          </div>
+        </div>
+
+        <div class="marquee-item" aria-hidden="true">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">Business Automation</div>
+            <div class="marquee-card-sub">Streamlined daily workflows</div>
+          </div>
+        </div>
+
+        <div class="marquee-item" aria-hidden="true">
+          <span class="marquee-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M7 10l3 2.5L7 15"></path>
+              <path d="M12.5 15H17"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="marquee-card-title">Custom Software Systems</div>
+            <div class="marquee-card-sub">Built for your exact business needs</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2199,7 +2702,7 @@
           </div>
           <div>
             <p class="section-desc-text">
-              Digital menus, custom software, NFC tap cards and online platforms handled by one team — built so the work scales up as your business does, instead of being rebuilt.
+              Digital menus, custom software, WhatsApp automation, online platforms and optional NFC tap cards handled by one team — built so the work scales up as your business does, instead of being rebuilt.
             </p>
           </div>
         </div>
@@ -2229,17 +2732,17 @@
           <div class="folder-card folder-card-white reveal-on-scroll reveal-delay-2" onclick="location.href='#demos'">
             <div class="folder-tab-header">
               <span class="folder-chip">Branding</span>
-              <span class="folder-chip">Strategy</span>
+              <span class="folder-chip">Growth</span>
             </div>
             <div class="folder-center-showcase">
               <h3 class="folder-center-title">
-                One clear<br>voice
+                Built to<br>stand out
               </h3>
             </div>
             <div class="folder-bottom-meta">
               <div class="folder-year-meta">2026 • SMARTLINK BRANDING</div>
               <div class="folder-summary-text">
-                Minimalist brand identity, positioning & cohesive digital presentation.
+                Simple visuals and clear messaging that make your brand easy to trust.
               </div>
             </div>
           </div>
@@ -2247,19 +2750,17 @@
           <!-- Card 3: Deep Graphite Folder -->
           <div class="folder-card folder-card-dark reveal-on-scroll reveal-delay-3" onclick="location.href='#demos'">
             <div class="folder-tab-header">
-              <span class="folder-chip">Web</span>
-              <span class="folder-chip">Apps</span>
-              <span class="folder-chip">SEO</span>
+              <span class="folder-chip">Website</span>
             </div>
             <div class="folder-center-showcase">
               <h3 class="folder-center-title" style="color: #ffffff;">
-                Custom<br>Ecosystems
+                Websites<br>built to sell
               </h3>
             </div>
             <div class="folder-bottom-meta">
-              <div class="folder-year-meta" style="color: #9aa0ac;">2026 • WEB, APPS & SEARCH</div>
+              <div class="folder-year-meta" style="color: #9aa0ac;">2026 • SMARTLINK WEB</div>
               <div class="folder-summary-text" style="color: #f5f6f8;">
-                Custom web & mobile apps, built to rank high and convert visitors to buyers.
+                Fast, clean websites designed to build trust and turn visitors into customers.
               </div>
             </div>
           </div>
@@ -2267,19 +2768,18 @@
           <!-- Card 4: Vibrant Coral Folder -->
           <div class="folder-card folder-card-coral reveal-on-scroll reveal-delay-4" onclick="location.href='#demos'">
             <div class="folder-tab-header">
-              <span class="folder-chip">NFC Tap</span>
-              <span class="folder-chip">Reviews</span>
-              <span class="folder-chip">Social</span>
+              <span class="folder-chip">WhatsApp</span>
+              <span class="folder-chip">Automation</span>
             </div>
             <div class="folder-center-showcase">
               <h3 class="folder-center-title">
-                1-Tap<br>Reviews
+                Smart WhatsApp<br>Automation
               </h3>
             </div>
             <div class="folder-bottom-meta">
-              <div class="folder-year-meta">2026 • SMARTLINK GROWTH</div>
+              <div class="folder-year-meta">2026 • SMARTLINK AUTOMATION</div>
               <div class="folder-summary-text">
-                NFC contactless cards for 5-star Google review growth & effortless customer connections.
+                Automatically reply to customers, take orders, and book appointments on WhatsApp 24/7.
               </div>
             </div>
           </div>
@@ -2325,13 +2825,18 @@
           <!-- Service 2 -->
           <div class="service-row-item reveal-on-scroll reveal-delay-2" onclick="location.href='#contact'">
             <div class="service-row-thumb">
-              <div class="thumb-placeholder" style="background: linear-gradient(135deg, #2a201c, #191211); color: var(--accent-coral);">
-                🌐
+              <div class="thumb-placeholder" style="background: linear-gradient(135deg, #162230, #0d141d); color: #60a5fa;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3 12h18"></path>
+                  <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+                  <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
+                </svg>
               </div>
             </div>
             <div class="service-row-text">
-              <h3>Websites & Web Apps</h3>
-              <p>Lightning-fast, highly responsive websites engineered with clean typography and focused conversion funnels.</p>
+              <h3>Custom Websites</h3>
+              <p>Fast, clean websites designed to build trust and turn visitors into paying customers.</p>
             </div>
             <div class="service-row-action">↗</div>
           </div>
@@ -2339,13 +2844,16 @@
           <!-- Service 3 -->
           <div class="service-row-item reveal-on-scroll reveal-delay-3" onclick="location.href='#contact'">
             <div class="service-row-thumb">
-              <div class="thumb-placeholder" style="background: linear-gradient(135deg, #201c2a, #131119); color: var(--accent-lilac);">
-                💳
+              <div class="thumb-placeholder" style="background: linear-gradient(135deg, #102419, #09150f); color: #4ade80;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 21l1.65-3.8A9 9 0 1 1 21 12a9 9 0 0 1-13.2 7.95L3 21z"></path>
+                  <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+                </svg>
               </div>
             </div>
             <div class="service-row-text">
-              <h3>NFC Smart Business & Review Cards</h3>
-              <p>Premium matte & metal tap cards that launch your 5-star Google review prompt or digital profile with a single phone tap.</p>
+              <h3>WhatsApp &amp; Business Automation</h3>
+              <p>Automated WhatsApp replies, order handling, appointment booking, and workflow automation for any business.</p>
             </div>
             <div class="service-row-action">↗</div>
           </div>
@@ -2353,27 +2861,17 @@
           <!-- Service 4 -->
           <div class="service-row-item reveal-on-scroll reveal-delay-4" onclick="location.href='#contact'">
             <div class="service-row-thumb">
-              <div class="thumb-placeholder" style="background: linear-gradient(135deg, #18241c, #0f1611); color: var(--accent-emerald);">
-                🏬
+              <div class="thumb-placeholder" style="background: linear-gradient(135deg, #1b1e36, #101224); color: #818cf8;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="M7 10l3 2.5L7 15"></path>
+                  <path d="M12.5 15H17"></path>
+                </svg>
               </div>
             </div>
             <div class="service-row-text">
-              <h3>Multi-Vendor Platforms</h3>
-              <p>Full marketplace infrastructure supporting multiple outlets, real-time dispatch, table allocation, and central reporting.</p>
-            </div>
-            <div class="service-row-action">↗</div>
-          </div>
-
-          <!-- Service 5 -->
-          <div class="service-row-item reveal-on-scroll reveal-delay-1" onclick="location.href='#contact'">
-            <div class="service-row-thumb">
-              <div class="thumb-placeholder" style="background: linear-gradient(135deg, #28241c, #1a1711); color: var(--accent-yellow);">
-                📈
-              </div>
-            </div>
-            <div class="service-row-text">
-              <h3>Local SEO & Growth Strategy</h3>
-              <p>Google Maps local pack ranking, reputation strategy, and automated messaging that turns one-time diners into regulars.</p>
+              <h3>Custom Business Software</h3>
+              <p>Tailor-made software built specifically around your unique business needs and daily operations.</p>
             </div>
             <div class="service-row-action">↗</div>
           </div>
@@ -2395,7 +2893,7 @@
             <div class="studio-badge-box">
               <div class="studio-badge-icon">⚡</div>
               <div>
-                <div class="studio-badge-title">SmartLink Studio</div>
+                <div class="studio-badge-title">SmartLink Team</div>
                 <div class="studio-badge-sub">Product, tech & digital growth team</div>
               </div>
             </div>
@@ -2405,7 +2903,7 @@
                 See client work <span class="arrow-icon">↗</span>
               </a>
               <a href="#contact" class="pill-btn pill-btn-ghost">
-                About the studio <span class="arrow-icon">↗</span>
+                About the team <span class="arrow-icon">↗</span>
               </a>
             </div>
           </div>
@@ -2560,8 +3058,8 @@
             </div>
 
             <div class="contact-meta-channel">
-              <div class="channel-label">📍 STUDIO</div>
-              <div class="channel-value">Guwahati, Assam, India (Worldwide Remote)</div>
+              <div class="channel-label">📍 TEAM</div>
+              <div class="channel-value">Indore, Madhya Pradesh</div>
             </div>
 
             <div style="margin-top: 30px; font-size: 0.95rem; color: var(--text-muted); line-height: 1.5;">
@@ -2592,15 +3090,9 @@
                 <input type="tel" id="clientPhone" class="form-control" placeholder="+91 98765 43210" required>
               </div>
 
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-                <div class="form-group">
-                  <label class="form-label" for="clientCity">City / Location</label>
-                  <input type="text" id="clientCity" class="form-control" placeholder="e.g. Mumbai, Guwahati">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="clientTables">Number of Tables</label>
-                  <input type="number" id="clientTables" class="form-control" placeholder="e.g. 15">
-                </div>
+              <div class="form-group">
+                <label class="form-label" for="clientCity">City / Location</label>
+                <input type="text" id="clientCity" class="form-control" placeholder="e.g. Indore, Mumbai">
               </div>
 
               <div class="form-group">
@@ -2611,11 +3103,10 @@
               <div>
                 <label class="chips-select-label">Select services you're interested in:</label>
                 <div class="chips-container" id="servicesChipContainer">
-                  <span class="service-chip-option selected" data-value="QR Digital Menus">QR Digital Menus</span>
+                  <span class="service-chip-option selected" data-value="WhatsApp Automation">WhatsApp Automation</span>
+                  <span class="service-chip-option" data-value="Business Automation">Business Automation</span>
                   <span class="service-chip-option" data-value="Custom Websites">Custom Websites</span>
-                  <span class="service-chip-option" data-value="NFC Tap Cards">NFC Tap Cards</span>
-                  <span class="service-chip-option" data-value="Multi-Vendor Platform">Multi-Vendor Platform</span>
-                  <span class="service-chip-option" data-value="Google Reviews Tech">Google Reviews Tech</span>
+                  <span class="service-chip-option" data-value="QR Digital Menus">QR Digital Menus</span>
                 </div>
               </div>
 
@@ -2685,9 +3176,8 @@
 
       <div class="footer-columns-grid">
         <div>
-          <a href="#hero" class="brand-logo" style="margin-bottom: 16px;">
-            <div class="logo-slash"><span></span><span></span></div>
-            SmartLink<span class="logo-dot">.</span>
+          <a href="#hero" class="brand-logo" style="margin-bottom: 16px;" aria-label="SmartLink Home">
+            <img src="/images/smartlink-logo.png" alt="SmartLink" class="brand-logo-img" style="height: 38px;">
           </a>
           <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 320px; line-height: 1.6;">
             Empowering modern cafes, restaurants, and forward-thinking businesses with frictionless digital ordering and smart tap hardware.
@@ -2810,7 +3300,6 @@
       const email = document.getElementById('clientEmail').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
       const city = document.getElementById('clientCity').value.trim();
-      const tables = document.getElementById('clientTables').value.trim();
       const message = document.getElementById('clientMessage').value.trim();
 
       const selectedServices = Array.from(document.querySelectorAll('.service-chip-option.selected'))
@@ -2826,7 +3315,6 @@
         email,
         phone,
         city,
-        tables,
         service: selectedServices.join(', ') || 'General Project Scope',
         message
       };
@@ -2891,36 +3379,6 @@
           submissionModal.classList.remove('active');
           document.body.style.overflow = '';
         }
-      });
-    }
-
-    // Interactive 3D tilt effect on mouse movement for the hero device
-    const deviceShowcase = document.getElementById('heroDeviceShowcase');
-    const deviceCard = document.getElementById('heroDeviceCard');
-
-    if (deviceShowcase && deviceCard) {
-      let isHovering = false;
-
-      deviceShowcase.addEventListener('mouseenter', () => {
-        isHovering = true;
-      });
-
-      deviceShowcase.addEventListener('mousemove', (e) => {
-        const rect = deviceShowcase.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -12;
-        const rotateY = ((x - centerX) / centerX) * 14;
-
-        deviceCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
-      });
-
-      deviceShowcase.addEventListener('mouseleave', () => {
-        isHovering = false;
-        deviceCard.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
       });
     }
 
